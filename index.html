@@ -80,6 +80,8 @@ h3{font-size:21px;line-height:1.2}
 .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px 40px}
 .topics svg{width:48px;height:48px;display:block;margin-bottom:16px}
 .topics p{color:var(--mute);margin-top:10px}
+.topics .wide{grid-column:1/-1}
+.topics .wide p{max-width:64ch}
 .sky{color:var(--sky)}.rose{color:var(--rose)}.warm{color:var(--warm)}
 </style>
 <section id="research" data-label="Research">
@@ -89,7 +91,7 @@ h3{font-size:21px;line-height:1.2}
     <article>
       <svg class="sky" viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="38" x2="6" y2="36"/><line x1="12" y1="38" x2="12" y2="34"/><line x1="18" y1="38" x2="18" y2="28"/><line x1="24" y1="38" x2="24" y2="10"/><line x1="30" y1="38" x2="30" y2="28"/><line x1="36" y1="38" x2="36" y2="34"/><line x1="42" y1="38" x2="42" y2="36"/></g><line x1="3" y1="42" x2="45" y2="42" stroke="currentColor" stroke-opacity=".4"/></svg>
       <h3>Localization in quantum neural networks</h3>
-      <p>Disordered quantum systems look a lot like quantum neural networks with random weights. I study how the underlying systems behave in the different phases (such as Anderson localization, Many-Body localization andthermalization) determined by the weights.</p>
+      <p>Disordered quantum systems look a lot like quantum neural networks with random weights. I study how the underlying systems behave in the different phases determined by the weights, such as Anderson localization, many-body localization and thermalization.</p>
     </article>
     <article>
       <svg class="warm" viewBox="0 0 48 48" aria-hidden="true"><line x1="4" y1="12" x2="44" y2="12" stroke="currentColor" stroke-dasharray="3 3" stroke-opacity=".7"/><path d="M6 40C16 38 20 19 42 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="42" cy="17" r="2.6" fill="currentColor"/></svg>
@@ -97,14 +99,19 @@ h3{font-size:21px;line-height:1.2}
       <p>Analytical bounds on what quantum generative models can learn, such as the fidelity limit that keeps QGANs with pure-state generators from generalizing, alongside new architectures like Born-machine-based Kolmogorov–Arnold networks.</p>
     </article>
     <article>
-      <svg class="rose" viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" fill="none"><line x1="20" y1="10" x2="40" y2="10" stroke-opacity=".5"/><line x1="20" y1="22" x2="40" y2="22" stroke-opacity=".5"/><line x1="20" y1="38" x2="40" y2="38" stroke-width="2.4"/><path d="M30 12v20" stroke-width="1.6"/><path d="M26 28l4 5 4-5" stroke-width="1.6"/><path d="M8 8c3 3-3 6 0 9s-3 6 0 9s-3 6 0 9" stroke-width="1.6"/></g></svg>
+      <svg class="rose" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 30V10a4 4 0 0 1 8 0v20"/><circle cx="24" cy="35" r="6.5"/></g><circle cx="24" cy="35" r="3.6" fill="currentColor"/><line x1="24" y1="31" x2="24" y2="16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><g stroke="currentColor" stroke-opacity=".5" stroke-linecap="round"><line x1="32" y1="12" x2="36" y2="12"/><line x1="32" y1="18" x2="36" y2="18"/><line x1="32" y1="24" x2="36" y2="24"/></g></svg>
       <h3>Thermalization</h3>
-      <p>How and when do quantum learning systems thermalize and what effect will it have on their capability to learn the task at hand</p>
+      <p>How and when do quantum learning systems thermalize, and what effect does that have on their ability to learn the task at hand?</p>
     </article>
     <article>
-      <svg class="sky" viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" fill="none"><path d="M13 20h2M23 20h2M33 20h2"/><path d="M9 24v10M19 24v10M29 24v10M39 24v10"/><circle cx="9" cy="20" r="4"/><circle cx="19" cy="20" r="4"/><circle cx="29" cy="20" r="4"/><circle cx="39" cy="20" r="4"/></g></svg>
-      <h3>Dissipation in Ground State Preparation and Quantum Learning</h3>
-      <p>Can we use Open Systems Dynamics to efficiently prepare ground states and can it help to shape learning algorithms applicable to noisy devices.</p>
+      <svg class="sky" viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" fill="none"><line x1="20" y1="10" x2="40" y2="10" stroke-opacity=".5"/><line x1="20" y1="22" x2="40" y2="22" stroke-opacity=".5"/><line x1="20" y1="38" x2="40" y2="38" stroke-width="2.4"/><path d="M30 12v20" stroke-width="1.6"/><path d="M26 28l4 5 4-5" stroke-width="1.6"/><path d="M8 8c3 3-3 6 0 9s-3 6 0 9s-3 6 0 9" stroke-width="1.6"/></g></svg>
+      <h3>Dissipation in ground-state preparation and quantum learning</h3>
+      <p>Can we use open-system dynamics to efficiently prepare ground states, and can it help shape learning algorithms that work on noisy devices?</p>
+    </article>
+    <article class="wide">
+      <svg class="warm" viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" fill="none"><path d="M13 20h2M23 20h2M33 20h2"/><path d="M9 24v10M19 24v10M29 24v10M39 24v10"/><circle cx="9" cy="20" r="4"/><circle cx="19" cy="20" r="4"/><circle cx="29" cy="20" r="4"/><circle cx="39" cy="20" r="4"/></g></svg>
+      <h3>Efficient simulation of quantum systems and its applications</h3>
+      <p>Can we use the tensor network methods we deploy for efficiently simulating quantum systems for quantum-inspired classical AI?</p>
     </article>
   </div>
 </section>
