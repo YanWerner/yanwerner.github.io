@@ -46,6 +46,8 @@ aside canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <main>
 <style>
 main{position:relative;z-index:1;padding:0 clamp(16px,5vw,80px)}
+.col{grid-column:1}
+@media (min-width:1240px){main{display:grid;grid-template-columns:minmax(0,780px) clamp(150px,13vw,210px);column-gap:clamp(40px,4vw,80px);justify-content:center}}
 section{max-width:780px;padding-block:clamp(64px,13vh,128px);border-top:1px solid var(--line)}
 h2{font-size:clamp(32px,4.2vw,44px);margin-bottom:12px}
 h3{font-size:21px;line-height:1.2}
@@ -60,6 +62,7 @@ h3{font-size:21px;line-height:1.2}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:rgba(10,15,20,.6);transition:border-color .2s,background .2s}
 .links a:hover{border-color:var(--sky);background:rgba(143,208,255,.08)}
 </style>
+<div class="col">
 <section id="hello" data-label="Hello" class="hero">
   <p class="note">Working on making Quantum Machine Learning reality one day.</p>
   <h1>Hi, I'm Yannick.</h1>
@@ -185,6 +188,33 @@ footer{margin-top:auto;padding-top:64px;font-size:14px;color:var(--mute)}
   <p class="now">RPTU Kaiserslautern</p>
   <footer>Built with HTML, CSS and one canvas · Hosted on GitHub Pages</footer>
 </section>
+</div>
+
+<style>
+#circ{display:none;grid-column:2;position:relative}
+@media (min-width:1240px){#circ{display:block}}
+#circ svg{position:absolute;inset:0;overflow:visible}
+#circ .w{stroke:rgba(232,238,244,.16);stroke-width:1.2}
+#circ .wb{stroke:var(--sky);stroke-opacity:.6;stroke-width:1.4}
+#circ .k0{font:italic 500 14px "STIX Two Text",Georgia,serif;fill:var(--mute);text-anchor:middle}
+#circ .g rect{fill:var(--bg);stroke:rgba(232,238,244,.26);transition:fill .5s,stroke .5s}
+#circ .g text{font:italic 500 13px "STIX Two Text",Georgia,serif;fill:var(--mute);text-anchor:middle;transition:fill .5s}
+#circ .g.on rect{fill:#0f1f2b;stroke:var(--sky)}
+#circ .g.on text{fill:var(--ink)}
+#circ .c line,#circ .c .tg{stroke:rgba(232,238,244,.26);stroke-width:1.3;transition:stroke .5s}
+#circ .c .tg{fill:var(--bg)}
+#circ .c .dot{fill:rgba(232,238,244,.4);transition:fill .5s}
+#circ .c.on line,#circ .c.on .tg{stroke:var(--rose)}
+#circ .c.on .dot{fill:var(--rose)}
+#circ .m rect{fill:var(--bg);stroke:rgba(255,227,163,.3);transition:stroke .5s}
+#circ .m path,#circ .m line{fill:none;stroke:rgba(255,227,163,.45);stroke-width:1.3;stroke-linecap:round;transition:stroke .5s}
+#circ .m.on rect,#circ .m.on path,#circ .m.on line{stroke:var(--warm)}
+#circ .cl{stroke:rgba(255,227,163,.35);stroke-width:1}
+#circ .bit{font:600 24px "STIX Two Text",Georgia,serif;fill:var(--warm);text-anchor:middle}
+#circ .mkh{fill:rgba(143,208,255,.18)}
+#circ .mk{fill:#dff1ff}
+</style>
+<div id="circ" aria-hidden="true"></div>
 </main>
 </div>
 
@@ -386,6 +416,97 @@ if(!reduce.matches){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);collapse(e.target);}}),{threshold:0.6});
   document.querySelectorAll('main h1,main h2').forEach(h=>{h.setAttribute('aria-label',h.textContent);io.observe(h);});
 }
+}
+</script>
+
+<script>
+// Quantum circuit column: wires run down the page, gates light up as you scroll, measurements at the end
+{
+const box=document.getElementById('circ');
+const wide=matchMedia('(min-width: 1240px)'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+const NQ=4,SEED=1977;
+const GATES=['H','H','X','Y','Z','S','T','Rx','Ry','Rz','Rx','Ry','Rz'];
+let svg=null,items=[],mks=[],mkg=null,clip=null,bits=[],measY=0,top0=0,Hc=0,Wc=0,done=false,raf=0;
+const clampc=(v,a,b)=>Math.min(b,Math.max(a,v));
+function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+function label(l){return l[0]==='R'?`R<tspan font-size="9" dy="3">${l[1]}</tspan>`:l;}
+
+function build(){
+  if(!wide.matches){box.innerHTML='';svg=null;return;}
+  const w=box.clientWidth,h=box.clientHeight;
+  if(w<40||h<400)return;
+  if(svg&&Math.abs(h-Hc)<40&&Math.abs(w-Wc)<2){top0=box.getBoundingClientRect().top+scrollY;update();return;}
+  Wc=w;Hc=h;
+  const r=rng(SEED),pad=20,sp=(w-2*pad)/(NQ-1),X=i=>pad+i*sp;
+  measY=Math.max(400,h-innerHeight*0.45-40);
+  const wires=c=>{let t='';for(let i=0;i<NQ;i++)t+=`<line class="${c}" x1="${X(i)}" y1="38" x2="${X(i)}" y2="${measY-14}"/>`;return t;};
+  let s=`<defs><clipPath id="cpc"><rect id="cpr" x="-20" y="0" width="${w+40}" height="0"/></clipPath></defs>`;
+  for(let i=0;i<NQ;i++)s+=`<text class="k0" x="${X(i)}" y="24">|0⟩</text>`;
+  s+=wires('w')+`<g clip-path="url(#cpc)">${wires('wb')}</g>`;
+
+  for(let y=96;y<measY-60;y+=62){
+    const u=r();
+    if(u<0.38){
+      let a=r()*NQ|0,b=r()*(NQ-1)|0;if(b>=a)b++;
+      const k=r(),xa=X(a),xb=X(b);
+      let g=`<g class="c" data-y="${y}"><line x1="${xa}" y1="${y}" x2="${xb}" y2="${y}"/>`;
+      if(k<0.6)g+=`<circle class="dot" cx="${xa}" cy="${y}" r="4"/><circle class="tg" cx="${xb}" cy="${y}" r="9"/><line x1="${xb-9}" y1="${y}" x2="${xb+9}" y2="${y}"/><line x1="${xb}" y1="${y-9}" x2="${xb}" y2="${y+9}"/>`;
+      else if(k<0.85)g+=`<circle class="dot" cx="${xa}" cy="${y}" r="4"/><circle class="dot" cx="${xb}" cy="${y}" r="4"/>`;
+      else for(const x of [xa,xb])g+=`<line x1="${x-5}" y1="${y-5}" x2="${x+5}" y2="${y+5}"/><line x1="${x-5}" y1="${y+5}" x2="${x+5}" y2="${y-5}"/>`;
+      s+=g+'</g>';
+    }else{
+      const n=u<0.75?1:2,used=new Set();
+      for(let j=0;j<n;j++){
+        let q=r()*NQ|0;while(used.has(q))q=(q+1)%NQ;used.add(q);
+        const x=X(q),l=GATES[r()*GATES.length|0];
+        s+=`<g class="g" data-y="${y}"><rect x="${x-13}" y="${y-13}" width="26" height="26" rx="5"/><text x="${x}" y="${y+4.5}">${label(l)}</text></g>`;
+      }
+    }
+  }
+
+  for(let i=0;i<NQ;i++){
+    const x=X(i),m=measY;
+    s+=`<g class="m" data-y="${m}"><rect x="${x-14}" y="${m-14}" width="28" height="28" rx="5"/><path d="M${x-8} ${m+5}A9 9 0 0 1 ${x+8} ${m+5}"/><line x1="${x}" y1="${m+5}" x2="${x+6}" y2="${m-6}"/></g>`;
+    s+=`<line class="cl" x1="${x-1.5}" y1="${m+14}" x2="${x-1.5}" y2="${m+42}"/><line class="cl" x1="${x+1.5}" y1="${m+14}" x2="${x+1.5}" y2="${m+42}"/>`;
+    s+=`<text class="bit" x="${x}" y="${m+70}">·</text>`;
+  }
+  let mk='';for(let i=0;i<NQ;i++)mk+=`<circle class="mkh" cx="${X(i)}" cy="0" r="7"/><circle class="mk" cx="${X(i)}" cy="0" r="2.4"/>`;
+  s+=`<g id="mkg">${mk}</g>`;
+
+  box.innerHTML=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${s}</svg>`;
+  svg=box.firstChild;
+  items=[...svg.querySelectorAll('[data-y]')].map(el=>({el,y:+el.dataset.y}));
+  clip=svg.querySelector('#cpr');mkg=svg.querySelector('#mkg');mks=[...mkg.children];bits=[...svg.querySelectorAll('.bit')];
+  done=false;top0=box.getBoundingClientRect().top+scrollY;update();
+}
+
+function collapseBits(){
+  const out=bits.map(()=>Math.random()<0.5?'0':'1');
+  if(rm.matches){bits.forEach((b,i)=>b.textContent=out[i]);return;}
+  const t0=performance.now();
+  const step=now=>{const p=(now-t0)/700;
+    bits.forEach((b,i)=>b.textContent=p>=1||p>0.4+i*0.15?out[i]:(Math.random()<0.5?'0':'1'));
+    if(p<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+}
+
+function update(){
+  raf=0;if(!svg)return;
+  const p=clampc(scrollY+innerHeight*0.55-top0,0,Hc),wy=Math.min(p,measY-14);
+  clip.setAttribute('height',wy);
+  for(const it of items)it.el.classList.toggle('on',it.y<=p);
+  for(const c of mks)c.setAttribute('cy',wy);
+  mkg.style.opacity=p>=measY-14?0:1;
+  if(p>=measY&&!done){done=true;collapseBits();}
+  else if(p<measY-160&&done){done=false;bits.forEach(b=>b.textContent='·');}
+}
+
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(update);},{passive:true});
+const cro=new ResizeObserver(build);cro.observe(box);cro.observe(document.querySelector('.col'));
+wide.addEventListener('change',build);
+build();
+if(document.fonts)document.fonts.ready.then(build);
 }
 </script>
 </body>
