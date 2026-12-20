@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double-slit homepage</title>
+<meta name="claude:search" content="A personal academic homepage template for a quantum researcher. A sticky sidebar runs a live double-slit experiment: as you scroll, the wave passes through two slits, path families through each slit fan out, and detections build an interference pattern on the screen. Dark scientific look with serif headings and sample CV sections for research, publications, positions, education and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0f14;--bg2:#0f161d;--ink:#e8eef4;--mute:#97a6b5;--sky:#8fd0ff;--rose:#ff9cc0;--warm:#ffe3a3;--line:rgba(232,238,244,.1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+p{margin:0}
+a{color:var(--sky);text-underline-offset:3px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{display:grid;grid-template-columns:clamp(190px,28vw,320px) minmax(0,1fr)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+aside{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;background:radial-gradient(120% 60% at 42% 8%,#152230 0%,var(--bg) 60%);border-right:1px solid var(--line);overflow:hidden}
+aside canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ket{position:absolute;font:italic 500 15px/1 "STIX Two Text",Georgia,serif;transform:translateY(-50%);pointer-events:none;white-space:nowrap}
+.ket.l{color:var(--sky);transform:translate(-100%,-50%)}
+.ket.r{color:var(--rose)}
+#nav button{position:absolute;right:12px;transform:translateY(-50%);display:flex;align-items:center;gap:9px;min-height:44px;padding:0 4px 0 10px;background:none;border:0;color:var(--mute);font:500 13px/1 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;text-shadow:0 0 6px var(--bg),0 0 14px var(--bg);transition:color .3s}
+#nav button i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55;transition:all .3s}
+#nav button:hover{color:var(--ink)}
+#nav button.on{color:var(--ink)}
+#nav button.on i{background:var(--warm);opacity:1;box-shadow:0 0 0 4px rgba(255,227,163,.18)}
+@media (max-width:639px){.wrap{display:block}aside{position:fixed;inset:0;width:100%;height:100%;opacity:.28;border:0;pointer-events:none;z-index:0}#nav,.ket{display:none}}
+</style>
+<aside id="side" aria-label="Sections">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <span class="ket l" id="kl">|L⟩</span>
+  <span class="ket r" id="kr">|R⟩</span>
+  <nav id="nav"></nav>
+</aside>
+
+<main>
+<style>
+main{position:relative;z-index:1;padding:0 clamp(16px,5vw,80px)}
+section{max-width:780px;padding-block:clamp(64px,13vh,128px);border-top:1px solid var(--line)}
+h2{font-size:clamp(32px,4.2vw,44px);margin-bottom:12px}
+h3{font-size:21px;line-height:1.2}
+.intro{color:var(--mute);margin-bottom:36px;max-width:60ch}
+.hero{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;border:0}
+.note{font-size:13px;color:var(--mute);margin-bottom:28px}
+.hero h1{font-size:clamp(40px,5.4vw,58px);max-width:14ch}
+.lede{font-size:clamp(18px,1.6vw,20px);color:#cfd9e3;max-width:56ch;margin-top:24px}
+.now{margin-top:18px;color:var(--mute)}
+.now b{color:var(--warm);font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:36px 0 0}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:rgba(10,15,20,.6);transition:border-color .2s,background .2s}
+.links a:hover{border-color:var(--sky);background:rgba(143,208,255,.08)}
+</style>
+<section id="hello" data-label="Hello" class="hero">
+  <p class="note">Sample content throughout: swap in your own name, papers and links.</p>
+  <h1>Hi, I'm Your Name.</h1>
+  <p class="lede">I work on quantum machine learning and quantum information: when quantum models can learn things classical ones can't, and how to train them on today's noisy hardware.</p>
+  <p class="now">Currently <b>PhD researcher</b> in the quantum information group at University Name.</p>
+  <ul class="links">
+    <li><a href="#contact">Email</a></li>
+    <li><a href="https://scholar.google.com/">Google Scholar</a></li>
+    <li><a href="https://arxiv.org/">arXiv</a></li>
+    <li><a href="https://github.com/">GitHub</a></li>
+    <li><a href="https://orcid.org/">ORCID</a></li>
+  </ul>
+</section>
+
+<style>
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px 32px}
+.topics svg{width:48px;height:48px;display:block;margin-bottom:16px}
+.topics p{color:var(--mute);margin-top:10px}
+.sky{color:var(--sky)}.rose{color:var(--rose)}.warm{color:var(--warm)}
+</style>
+<section id="research" data-label="Research">
+  <h2>Research</h2>
+  <p class="intro">Three questions I keep coming back to, from the theory of learning with quantum states to what near-term devices can actually do.</p>
+  <div class="topics">
+    <article>
+      <svg class="sky" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-opacity=".55"/><ellipse cx="24" cy="24" rx="18" ry="6" fill="none" stroke="currentColor" stroke-opacity=".35"/><line x1="24" y1="24" x2="34" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="34" cy="11" r="2.6" fill="currentColor"/><circle cx="24" cy="24" r="1.6" fill="currentColor"/></svg>
+      <h3>Trainable quantum models</h3>
+      <p>Barren plateaus, initialisation and the loss landscapes of parameterised circuits.</p>
+    </article>
+    <article>
+      <svg class="warm" viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor"><rect x="6" y="6" width="8" height="8"/><rect x="16" y="6" width="8" height="8" opacity=".55"/><rect x="26" y="6" width="8" height="8" opacity=".25"/><rect x="36" y="6" width="8" height="8" opacity=".12"/><rect x="6" y="16" width="8" height="8" opacity=".55"/><rect x="16" y="16" width="8" height="8"/><rect x="26" y="16" width="8" height="8" opacity=".55"/><rect x="36" y="16" width="8" height="8" opacity=".25"/><rect x="6" y="26" width="8" height="8" opacity=".25"/><rect x="16" y="26" width="8" height="8" opacity=".55"/><rect x="26" y="26" width="8" height="8"/><rect x="36" y="26" width="8" height="8" opacity=".55"/><rect x="6" y="36" width="8" height="8" opacity=".12"/><rect x="16" y="36" width="8" height="8" opacity=".25"/><rect x="26" y="36" width="8" height="8" opacity=".55"/><rect x="36" y="36" width="8" height="8"/></g></svg>
+      <h3>Quantum kernels</h3>
+      <p>When quantum feature maps help, and how well kernel methods generalise from little data.</p>
+    </article>
+    <article>
+      <svg class="rose" viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="38" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 24c3-7 5-7 8 0s5 7 8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <h3>Entanglement as a resource</h3>
+      <p>Measuring how much entanglement and coherence a learning model really uses.</p>
+    </article>
+  </div>
+</section>
+
+<style>
+.pubs{list-style:none;padding:0;margin:0;display:grid;gap:30px}
+.pubs li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:18px;align-items:baseline}
+.yr{font:500 15px/1.3 "IBM Plex Sans",sans-serif;color:var(--warm)}
+.pubs h3{font-size:20px}
+.au{color:var(--mute);margin-top:6px}
+.au b{color:var(--ink);font-weight:500}
+.pl{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px;font-size:15px}
+@media (max-width:480px){.pubs li{grid-template-columns:1fr;gap:4px}}
+</style>
+<section id="publications" data-label="Publications">
+  <h2>Publications</h2>
+  <p class="intro">Selected papers and preprints.</p>
+  <ol class="pubs">
+    <li><span class="yr">2026</span><div><h3>Trainability of shallow quantum classifiers under local noise</h3><p class="au"><b>Your Name</b>, A. Coauthor, B. Supervisor · Journal name</p><p class="pl"><a href="#">PDF</a><a href="#">arXiv</a><a href="#">Code</a></p></div></li>
+    <li><span class="yr">2025</span><div><h3>Projected quantum kernels and the limits of quantum advantage in learning</h3><p class="au">C. Coauthor, <b>Your Name</b> · Conference name</p><p class="pl"><a href="#">PDF</a><a href="#">arXiv</a></p></div></li>
+    <li><span class="yr">2025</span><div><h3>Entanglement entropy as a diagnostic for variational ansätze</h3><p class="au"><b>Your Name</b>, B. Supervisor · Preprint</p><p class="pl"><a href="#">arXiv</a><a href="#">Slides</a></p></div></li>
+  </ol>
+</section>
+
+<style>
+.tl{display:grid;gap:0}
+.tl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl div:first-child{border-top:1px solid var(--line)}
+.tl b{font-weight:500;display:block}
+.tl span+span{color:var(--mute)}
+@media (max-width:480px){.tl div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section id="positions" data-label="Positions">
+  <h2>Positions</h2>
+  <p class="intro">Where I have worked so far.</p>
+  <div class="tl">
+    <div><span class="yr">2024 – now</span><span><b>PhD researcher</b><span>Quantum information group, University Name</span></span></div>
+    <div><span class="yr">2023</span><span><b>Research intern</b><span>Quantum computing lab, Company Name</span></span></div>
+    <div><span class="yr">2022 – 2023</span><span><b>Student researcher</b><span>Theoretical physics institute, University Name</span></span></div>
+  </div>
+</section>
+
+<section id="education" data-label="Education">
+  <h2>Education</h2>
+  <p class="intro">Degrees and focus areas.</p>
+  <div class="tl">
+    <div><span class="yr">2022 – 2024</span><span><b>M.Sc. Physics</b><span>Quantum information theory, University Name</span></span></div>
+    <div><span class="yr">2019 – 2022</span><span><b>B.Sc. Physics</b><span>Minor in computer science, University Name</span></span></div>
+  </div>
+</section>
+
+<style>
+#contact{min-height:88vh;min-height:88dvh;display:flex;flex-direction:column}
+.mail{font:500 clamp(22px,3vw,32px)/1.2 "STIX Two Text",Georgia,serif;margin-top:8px;overflow-wrap:anywhere}
+.mail a{color:var(--warm);text-decoration:none;border-bottom:1px solid rgba(255,227,163,.4)}
+footer{margin-top:auto;padding-top:64px;font-size:14px;color:var(--mute)}
+</style>
+<section id="contact" data-label="Contact">
+  <h2>Contact</h2>
+  <p class="intro">Happy to talk about collaborations, talks or anything with too many qubits. Email is the quickest way to reach me.</p>
+  <p class="mail"><a href="mailto:your.name@university.edu">your.name@university.edu</a></p>
+  <footer>Built with HTML, CSS and one canvas · Hosted on GitHub Pages</footer>
+</section>
+</main>
+</div>
+
+<script>
+{
+const side=document.getElementById('side'),cv=document.getElementById('field'),ctx=cv.getContext('2d');
+const off=document.createElement('canvas'),octx=off.getContext('2d');
+const nav=document.getElementById('nav'),kl=document.getElementById('kl'),kr=document.getElementById('kr');
+const secs=[...document.querySelectorAll('main section[id]')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),narrow=matchMedia('(max-width: 639px)');
+const SKY='#8fd0ff',ROSE='#ff9cc0',WARM='255,227,163',MAXD=650;
+const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const smooth=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u)};
+let W=0,H=0,dpr=1,G=null,F=null,img=null,paths=[],dots=[],targets=[],Rs=[],btns=[];
+let R=0,Rt=0,active=-1,last=0,lastDot=0,lastAim=0,aimX=0,aimS=0,flash=null,Imax=1,running=false;
+
+nav.innerHTML=secs.map((s,i)=>`<button type="button" data-i="${i}"><span>${s.dataset.label}</span><i></i></button>`).join('');
+btns=[...nav.children];
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)secs[+b.dataset.i].scrollIntoView({behavior:reduce.matches?'auto':'smooth'});});
+
+// Intensity on the screen: two spherical waves from the slits, with a soft single-slit envelope
+function I(x){
+  const {xs,L,k}=G,r1=Math.hypot(x-xs[0],L),r2=Math.hypot(x-xs[1],L);
+  const a1=1/Math.sqrt(r1),a2=1/Math.sqrt(r2);
+  const re=a1*Math.cos(k*r1)+a2*Math.cos(k*r2),im=a1*Math.sin(k*r1)+a2*Math.sin(k*r2);
+  const z=(x-G.cx)/(0.32*W);
+  return (re*re+im*im)*Math.exp(-(z*z)/2);
+}
+
+function makePaths(){
+  paths=[];
+  const sc=Math.min(1.4,W/300);
+  for(let sd=0;sd<2;sd++)for(let j=0;j<7;j++)paths.push({
+    sd,sx:G.xs[sd]+rnd(-0.3,0.3)*G.a,ex:clamp(G.cx+rnd(-0.44,0.44)*W,8,W-8),
+    a1:rnd(1.5,4.5),f1:rnd(0.6,1.4),p1:rnd(0,6.28),
+    a2:rnd(6,18)*sc,f2:rnd(0.6,2.2),p2:rnd(0,6.28),o:rnd(0,6.28)
+  });
+}
+
+function layout(){
+  const b=side.getBoundingClientRect();
+  if(b.width<10||b.height<10)return false;
+  const changed=Math.abs(b.width-W)>1||Math.abs(b.height-H)>1;
+  W=b.width;H=b.height;dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  const cx=W*(narrow.matches?0.5:0.42),d=clamp(W*0.26,40,80),lam=clamp(W/32,6,10);
+  const ySrc=H*0.07,yBar=H*0.2,yScr=H*0.88;
+  G={cx,d,lam,k:2*Math.PI/lam,w:2*Math.PI*1.6,ySrc,yBar,yScr,band:H*0.07,a:7,xs:[cx-d/2,cx+d/2],L:yScr-yBar};
+
+  // Precompute the wave field at half resolution: per pixel, amplitude*cos(kr) and amplitude*sin(kr)
+  const s=0.5,fw=Math.ceil(W*s),fh=Math.ceil(H*s),n=fw*fh;
+  off.width=fw;off.height=fh;img=octx.createImageData(fw,fh);
+  F={n,zone:new Uint8Array(n),A:new Float32Array(n),B:new Float32Array(n),C:new Float32Array(n),D:new Float32Array(n),r1:new Float32Array(n),r2:new Float32Array(n)};
+  const k=G.k,ds=Math.hypot(d/2,yBar-ySrc);
+  for(let j=0;j<fh;j++){const y=(j+0.5)/s;for(let i=0;i<fw;i++){const x=(i+0.5)/s,p=j*fw+i;
+    if(y<yBar-2){
+      const r=Math.hypot(x-cx,y-ySrc),m=0.8*(1+r/10)**-0.4*smooth(0,8,r);
+      F.zone[p]=1;F.A[p]=m*Math.cos(k*r);F.B[p]=m*Math.sin(k*r);
+    }else if(y>yBar+2&&y<yScr){
+      const r1=Math.hypot(x-G.xs[0],y-yBar),r2=Math.hypot(x-G.xs[1],y-yBar),m1=(1+r1/12)**-0.38,m2=(1+r2/12)**-0.38;
+      F.zone[p]=2;F.r1[p]=r1;F.r2[p]=r2;
+      F.A[p]=m1*Math.cos(k*(r1+ds));F.B[p]=m1*Math.sin(k*(r1+ds));
+      F.C[p]=m2*Math.cos(k*(r2+ds));F.D[p]=m2*Math.sin(k*(r2+ds));
+    }
+  }}
+
+  // Nav labels sit where the wavefront will be when that section is reached
+  const m=secs.length,top=yBar+H*0.1,bot=yScr-14;
+  Rs=secs.map((_,i)=>{const y=top+(bot-top)*i/(m-1);btns[i].style.top=y+'px';return i<m-1?y-yBar:G.L*1.3;});
+  kl.style.left=(G.xs[0]-12)+'px';kl.style.top=(yBar+18)+'px';
+  kr.style.left=(G.xs[1]+12)+'px';kr.style.top=(yBar+18)+'px';
+
+  let mx=0;for(let x=0;x<=W;x++)mx=Math.max(mx,I(x));Imax=mx||1;
+  if(changed){makePaths();dots=[];aimX=aimS=cx;}
+  return true;
+}
+
+function drawField(t){
+  const {n,zone,A,B,C,D,r1,r2}=F,px=img.data,cw=Math.cos(G.w*t),sw=Math.sin(G.w*t),Rr=R;
+  for(let p=0,q=0;p<n;p++,q+=4){
+    const z=zone[p];let v=0;
+    if(z===1)v=A[p]*cw+B[p]*sw;
+    else if(z===2){
+      const m1=clamp((Rr-r1[p])/12+0.5,0,1),m2=clamp((Rr-r2[p])/12+0.5,0,1);
+      if(m1>0)v+=m1*(A[p]*cw+B[p]*sw);
+      if(m2>0)v+=m2*(C[p]*cw+D[p]*sw);
+    }
+    if(v>0.03){px[q]=150;px[q+1]=196;px[q+2]=236;px[q+3]=Math.min(150,v*105);}else px[q+3]=0;
+  }
+  octx.putImageData(img,0,0);
+}
+
+// Feynman-style paths: source -> one slit -> screen, revealed up to the wavefront
+function drawPaths(t,conv){
+  const {cx,ySrc,yBar,L,xs}=G;
+  ctx.lineWidth=1;
+  for(const P of paths){
+    const wob=Math.sin(t*0.5+P.o)*0.7,ex=P.ex+(aimS-P.ex)*conv,a2=P.a2*(1-conv*0.15);
+    ctx.beginPath();
+    for(let i=0;i<=20;i++){const u=i/20,x=cx+(P.sx-cx)*u+P.a1*Math.sin(Math.PI*u)*Math.sin(6.283*P.f1*u+P.p1+wob),y=ySrc+u*(yBar-ySrc);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+    let lx=P.sx,ly=yBar,ld=0,tip=null;
+    for(let i=1;i<=64;i++){
+      const u=i/64,x=P.sx+(ex-P.sx)*u+a2*Math.sin(Math.PI*u)*Math.sin(6.283*P.f2*u+P.p2+wob),y=yBar+u*L,dd=Math.hypot(x-xs[P.sd],y-yBar);
+      if(dd>R){const f=(R-ld)/((dd-ld)||1);tip=[lx+(x-lx)*f,ly+(y-ly)*f];ctx.lineTo(tip[0],tip[1]);break;}
+      ctx.lineTo(x,y);lx=x;ly=y;ld=dd;
+    }
+    ctx.strokeStyle=P.sd?ROSE:SKY;ctx.globalAlpha=0.42;ctx.stroke();
+    if(tip){ctx.globalAlpha=0.95;ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.arc(tip[0],tip[1],1.8,0,6.283);ctx.fill();}
+  }
+  ctx.globalAlpha=1;
+}
+
+function render(t,conv){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  drawField(t);ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,W,H);
+  drawPaths(t,conv);
+  const {cx,ySrc,yBar,yScr,band,xs,a}=G;
+  ctx.fillStyle='#c7d2dc';
+  for(const [x0,x1] of [[0,xs[0]-a/2],[xs[0]+a/2,xs[1]-a/2],[xs[1]+a/2,W]])ctx.fillRect(x0,yBar-2,x1-x0,4);
+  const pr=16+2*Math.sin(t*2.4),g=ctx.createRadialGradient(cx,ySrc,0,cx,ySrc,pr);
+  g.addColorStop(0,'rgba(255,244,220,.9)');g.addColorStop(1,'rgba(255,244,220,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,ySrc,pr,0,6.283);ctx.fill();
+  ctx.fillStyle='#fff6e6';ctx.beginPath();ctx.arc(cx,ySrc,2.6,0,6.283);ctx.fill();
+  ctx.fillStyle='rgba(232,238,244,.045)';ctx.fillRect(0,yScr,W,band);
+  ctx.fillStyle='rgba(232,238,244,.5)';ctx.fillRect(0,yScr,W,1);
+  if(dots.length){
+    ctx.fillStyle=`rgba(${WARM},.85)`;ctx.beginPath();
+    for(const p of dots){ctx.moveTo(p.x+1.2,p.y);ctx.arc(p.x,p.y,1.2,0,6.283);}
+    ctx.fill();
+    const cA=Math.min(0.8,dots.length/420);
+    if(cA>0.05){
+      ctx.strokeStyle=`rgba(${WARM},${cA})`;ctx.lineWidth=1.3;ctx.beginPath();
+      for(let x=0;x<=W;x+=2){const y=yScr-3-I(x)/Imax*band*1.1;x?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+      ctx.stroke();
+    }
+  }
+  if(flash){const e=(t-flash.t)/0.7;if(e<1){ctx.strokeStyle=`rgba(${WARM},${1-e})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(flash.x,flash.y,2+e*12,0,6.283);ctx.stroke();}}
+}
+
+function sample(){for(let i=0;i<300;i++){const x=rnd(3,W-3);if(Math.random()*Imax<I(x))return x;}return G.cx;}
+function addDot(){const p={x:sample(),y:G.yScr+4+Math.random()*(G.band-8)};dots.push(p);return p;}
+
+function tick(now){
+  const t=now/1000,dt=Math.min(0.05,(t-last)||0.016);last=t;
+  R+=(Rt-R)*(1-Math.exp(-dt*6));if(Math.abs(Rt-R)<0.2)R=Rt;
+  const reached=R>=G.L;
+  if(reached&&dots.length<MAXD&&t-lastDot>0.06){lastDot=t;addDot();}
+  if(reached&&dots.length&&t-lastAim>1.2){lastAim=t;const p=dots[dots.length-1];aimX=p.x;flash={x:p.x,y:p.y,t};}
+  aimS+=(aimX-aimS)*(1-Math.exp(-dt*4));
+  render(t,smooth(G.L*0.95,G.L*1.2,R));
+  if(running)requestAnimationFrame(tick);
+}
+function still(){
+  R=Rt;if(R>=G.L)while(dots.length<500)addDot();
+  aimX=aimS=G.cx;render(0,smooth(G.L*0.95,G.L*1.2,R));
+}
+function start(){
+  if(reduce.matches){running=false;still();}
+  else if(!running){running=true;requestAnimationFrame(tick);}
+}
+
+// Scroll position -> wavefront radius, interpolated between section tops
+function onScroll(){
+  if(!targets.length)return;
+  const y=scrollY,n=targets.length;let f=n-1;
+  for(let i=0;i<n-1;i++)if(y<targets[i+1]){f=i+clamp((y-targets[i])/(targets[i+1]-targets[i]),0,1);break;}
+  const i0=Math.floor(f),fr=f-i0;
+  Rt=i0>=n-1?Rs[n-1]:Rs[i0]+(Rs[i0+1]-Rs[i0])*fr;
+  const a=Math.min(n-1,Math.floor(f+0.4));
+  if(a!==active){active=a;btns.forEach((b,i)=>{b.classList.toggle('on',i===a);if(i===a)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});}
+  if(!running)still();
+}
+function measure(){
+  const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  targets=secs.map(s=>Math.min(max,Math.max(0,s.getBoundingClientRect().top+scrollY-40)));
+  targets[0]=0;
+  for(let i=targets.length-1;i>1;i--)if(targets[i-1]>=targets[i])targets[i-1]=targets[i]-60;
+  onScroll();
+}
+
+addEventListener('scroll',onScroll,{passive:true});
+const ro=new ResizeObserver(()=>{if(layout()){measure();if(!running)still();}});
+ro.observe(side);ro.observe(document.querySelector('main'));
+reduce.addEventListener('change',start);
+if(layout()){measure();start();}
+if(document.fonts)document.fonts.ready.then(measure);
+
+// Headings "collapse" out of a superposition of symbols the first time they come into view
+const glyphs='01ψφθ|⟩⟨+−';
+function collapse(h){
+  const txt=h.textContent,t0=performance.now(),dur=750;
+  const step=now=>{const p=(now-t0)/dur;
+    if(p>=1){h.textContent=txt;return;}
+    h.textContent=[...txt].map((c,i,arr)=>c===' '||i/arr.length<p*1.2-0.2?c:glyphs[Math.random()*glyphs.length|0]).join('');
+    requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+}
+if(!reduce.matches){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);collapse(e.target);}}),{threshold:0.6});
+  document.querySelectorAll('main h1,main h2').forEach(h=>{h.setAttribute('aria-label',h.textContent);io.observe(h);});
+}
+}
+</script>
+</body>
+</html>
