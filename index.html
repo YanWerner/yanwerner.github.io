@@ -77,29 +77,34 @@ h3{font-size:21px;line-height:1.2}
 </section>
 
 <style>
-.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px 32px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px 40px}
 .topics svg{width:48px;height:48px;display:block;margin-bottom:16px}
 .topics p{color:var(--mute);margin-top:10px}
 .sky{color:var(--sky)}.rose{color:var(--rose)}.warm{color:var(--warm)}
 </style>
 <section id="research" data-label="Research">
   <h2>Research</h2>
-  <p class="intro">Three questions I keep coming back to, from the theory of learning with quantum states to what near-term devices can actually do.</p>
+  <p class="intro">My research asks what one-dimensional quantum many-body effects, above all localization, many-body localization and thermalization, mean for quantum machine learning: where they help, where they threaten an algorithm, and where they set hard limits. I combine numerical simulations with analytical arguments to find out.</p>
   <div class="topics">
     <article>
-      <svg class="sky" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-opacity=".55"/><ellipse cx="24" cy="24" rx="18" ry="6" fill="none" stroke="currentColor" stroke-opacity=".35"/><line x1="24" y1="24" x2="34" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="34" cy="11" r="2.6" fill="currentColor"/><circle cx="24" cy="24" r="1.6" fill="currentColor"/></svg>
-      <h3>Trainable quantum models</h3>
-      <p>Barren plateaus, initialisation and the loss landscapes of parameterised circuits.</p>
+      <svg class="sky" viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="38" x2="6" y2="36"/><line x1="12" y1="38" x2="12" y2="34"/><line x1="18" y1="38" x2="18" y2="28"/><line x1="24" y1="38" x2="24" y2="10"/><line x1="30" y1="38" x2="30" y2="28"/><line x1="36" y1="38" x2="36" y2="34"/><line x1="42" y1="38" x2="42" y2="36"/></g><line x1="3" y1="42" x2="45" y2="42" stroke="currentColor" stroke-opacity=".4"/></svg>
+      <h3>Localization in quantum neural networks</h3>
+      <p>Disordered quantum systems look a lot like quantum neural networks with random weights. I study how localization and many-body localization shape these models, and when a model's apparent generative power is really just averaging over random outputs.</p>
     </article>
     <article>
-      <svg class="warm" viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor"><rect x="6" y="6" width="8" height="8"/><rect x="16" y="6" width="8" height="8" opacity=".55"/><rect x="26" y="6" width="8" height="8" opacity=".25"/><rect x="36" y="6" width="8" height="8" opacity=".12"/><rect x="6" y="16" width="8" height="8" opacity=".55"/><rect x="16" y="16" width="8" height="8"/><rect x="26" y="16" width="8" height="8" opacity=".55"/><rect x="36" y="16" width="8" height="8" opacity=".25"/><rect x="6" y="26" width="8" height="8" opacity=".25"/><rect x="16" y="26" width="8" height="8" opacity=".55"/><rect x="26" y="26" width="8" height="8"/><rect x="36" y="26" width="8" height="8" opacity=".55"/><rect x="6" y="36" width="8" height="8" opacity=".12"/><rect x="16" y="36" width="8" height="8" opacity=".25"/><rect x="26" y="36" width="8" height="8" opacity=".55"/><rect x="36" y="36" width="8" height="8"/></g></svg>
-      <h3>Quantum kernels</h3>
-      <p>When quantum feature maps help, and how well kernel methods generalise from little data.</p>
+      <svg class="warm" viewBox="0 0 48 48" aria-hidden="true"><line x1="4" y1="12" x2="44" y2="12" stroke="currentColor" stroke-dasharray="3 3" stroke-opacity=".7"/><path d="M6 40C16 38 20 19 42 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="42" cy="17" r="2.6" fill="currentColor"/></svg>
+      <h3>Limits of quantum generative models</h3>
+      <p>Analytical bounds on what quantum generative models can learn, such as the fidelity limit that keeps QGANs with pure-state generators from generalizing, alongside new architectures like Born-machine-based Kolmogorov–Arnold networks.</p>
     </article>
     <article>
-      <svg class="rose" viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="38" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 24c3-7 5-7 8 0s5 7 8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <h3>Entanglement as a resource</h3>
-      <p>Measuring how much entanglement and coherence a learning model really uses.</p>
+      <svg class="rose" viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" fill="none"><line x1="20" y1="10" x2="40" y2="10" stroke-opacity=".5"/><line x1="20" y1="22" x2="40" y2="22" stroke-opacity=".5"/><line x1="20" y1="38" x2="40" y2="38" stroke-width="2.4"/><path d="M30 12v20" stroke-width="1.6"/><path d="M26 28l4 5 4-5" stroke-width="1.6"/><path d="M8 8c3 3-3 6 0 9s-3 6 0 9s-3 6 0 9" stroke-width="1.6"/></g></svg>
+      <h3>Thermalization and state preparation</h3>
+      <p>How quantum systems thermalize, and how engineered baths can cool them into their ground state in a way that stays robust against errors.</p>
+    </article>
+    <article>
+      <svg class="sky" viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" fill="none"><path d="M13 20h2M23 20h2M33 20h2"/><path d="M9 24v10M19 24v10M29 24v10M39 24v10"/><circle cx="9" cy="20" r="4"/><circle cx="19" cy="20" r="4"/><circle cx="29" cy="20" r="4"/><circle cx="39" cy="20" r="4"/></g></svg>
+      <h3>Numerical methods for 1D systems</h3>
+      <p>Tensor-network methods such as DMRG, which let me simulate one-dimensional many-body systems, from anyonic chains to disordered systems, at realistic sizes.</p>
     </article>
   </div>
 </section>
